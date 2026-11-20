@@ -1,0 +1,47 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Edbard / Symbol (variants)">
+<g id="Ring 1">
+<circle id="dot 1" cx="128" cy="70" r="9" fill="black"/>
+<circle id="dot 2" cx="169.012" cy="86.9878" r="9" fill="black"/>
+<circle id="dot 3" cx="186" cy="128" r="9" fill="black"/>
+<circle id="dot 4" cx="169.012" cy="169.012" r="9" fill="black"/>
+<circle id="dot 5" cx="128" cy="186" r="9" fill="black"/>
+<circle id="dot 6" cx="86.9878" cy="169.012" r="9" fill="black"/>
+<circle id="dot 7" cx="70" cy="128" r="9" fill="black"/>
+<circle id="dot 8" cx="86.9878" cy="86.9878" r="9" fill="black"/>
+</g>
+<g id="Ring 2">
+<circle id="dot 1_2" cx="128" cy="42" r="7.5" fill="black"/>
+<circle id="dot 2_2" cx="171" cy="53.5218" r="7.5" fill="black"/>
+<circle id="dot 3_2" cx="202.478" cy="85" r="7.5" fill="black"/>
+<circle id="dot 4_2" cx="214" cy="128" r="7.5" fill="black"/>
+<circle id="dot 5_2" cx="202.478" cy="171" r="7.5" fill="black"/>
+<circle id="dot 6_2" cx="171" cy="202.478" r="7.5" fill="black"/>
+<circle id="dot 7_2" cx="128" cy="214" r="7.5" fill="black"/>
+<circle id="dot 8_2" cx="85" cy="202.478" r="7.5" fill="black"/>
+<circle id="dot 9" cx="53.5218" cy="171" r="7.5" fill="black"/>
+<circle id="dot 10" cx="42" cy="128" r="7.5" fill="black"/>
+<circle id="dot 11" cx="53.5218" cy="85" r="7.5" fill="black"/>
+<circle id="dot 12" cx="85" cy="53.5218" r="7.5" fill="black"/>
+</g>
+<g id="Ring 3">
+<circle id="dot 1_3" cx="128" cy="16" r="6" fill="black"/>
+<circle id="dot 2_3" cx="170.861" cy="24.5255" r="6" fill="black"/>
+<circle id="dot 3_3" cx="207.196" cy="48.804" r="6" fill="black"/>
+<circle id="dot 4_3" cx="231.475" cy="85.1395" r="6" fill="black"/>
+<circle id="dot 5_3" cx="240" cy="128" r="6" fill="black"/>
+<circle id="dot 6_3" cx="231.475" cy="170.861" r="6" fill="black"/>
+<circle id="dot 7_3" cx="207.196" cy="207.196" r="6" fill="black"/>
+<circle id="dot 8_3" cx="170.861" cy="231.475" r="6" fill="black"/>
+<circle id="dot 9_2" cx="128" cy="240" r="6" fill="black"/>
+<circle id="dot 10_2" cx="85.1395" cy="231.475" r="6" fill="black"/>
+<circle id="dot 11_2" cx="48.804" cy="207.196" r="6" fill="black"/>
+<circle id="dot 12_2" cx="24.5255" cy="170.861" r="6" fill="black"/>
+<circle id="dot 13" cx="16" cy="128" r="6" fill="black"/>
+<circle id="dot 14" cx="24.5255" cy="85.1395" r="6" fill="black"/>
+<circle id="dot 15" cx="48.804" cy="48.804" r="6" fill="black"/>
+<circle id="dot 16" cx="85.1395" cy="24.5255" r="6" fill="black"/>
+</g>
+<circle id="Learner (accent)" cx="128" cy="128" r="24" fill="#001E8B"/>
+</g>
+</svg>

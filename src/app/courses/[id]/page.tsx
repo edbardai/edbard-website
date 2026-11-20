@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ArrowLeft } from "lucide-react";
+import { coverUrl, formatDuration, getCourse } from "@/lib/courses-api";
+
+export async function generateMetadata({ params }: PageProps<"/courses/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const data = await getCourse(id);
+  if (!data) return { title: "Course | Edbard" };
+  return { title: `${data.course.title} | Edbard`, description: data.about ?? data.course.coverSubtitle ?? undefined };
+}
+
+export default function CoursePage({ params }: PageProps<"/courses/[id]">) {
+  return (
+    <main className="mx-auto w-full max-w-[1240px] px-5 pb-24 pt-10 sm:px-8 sm:pb-32 sm:pt-14">
+      <Link href="/courses" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-soft hover:text-ink">
+        <ArrowLeft className="size-4" strokeWidth={2} />
+        All courses
+      </Link>
+      <Suspense fallback={<p className="mt-12 text-soft">Loading course...</p>}>
+        <CourseBody params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function CourseBody({ params }: { params: PageProps<"/courses/[id]">["params"] }) {
+  const { id } = await params;
+  const data = await getCourse(id);
+  if (!data) notFound();
+  const { course, about, lessons } = data;
+  return (
+    <article className="mt-8 max-w-[820px]">
+      <h1 className="text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[48px]">{course.title}</h1>
+      <p className="mt-3 text-[15px] text-soft">
+        {[course.subject, `${course.lessonCount} lessons`, formatDuration(course.totalMs)].filter(Boolean).join(" · ")}
+      </p>
+      {course.hasCover ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={coverUrl(course.id)} alt="" className="mt-8 w-full rounded-2xl" />
+      ) : null}
+      {about ? <p className="mt-8 text-[17px] leading-[1.65] text-soft">{about}</p> : null}
+      <h2 className="mt-12 text-[24px] font-semibold tracking-[-0.025em]">Lessons</h2>
+      <ol className="mt-4 divide-y divide-[#eceef2]">
+        {lessons.map((l) => (
+          <li key={l.index} className="py-4">
+            <p className="font-medium">
+              {l.index + 1}. {l.title} <span className="font-normal text-soft">· {l.minutes} min</span>
+            </p>
+            {l.summary ? <p className="mt-1 text-[15px] leading-[1.55] text-soft">{l.summary}</p> : null}
+          </li>
+        ))}
+      </ol>
+    </article>
+  );
+}

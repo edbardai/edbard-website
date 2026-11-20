@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Tokens are the "board/*" variables from the Figma Website page (rev 2). */
+:root {
+  --paper: #f7f6f2;
+  --ink: #14161c;
+  --soft: #5d6270;
+  --faint: #9a9ea8;
+  --inset: #f1efea;
+  --surface: #ffffff;
+  --line: rgba(20, 22, 28, 0.14);
+  --hair: rgba(20, 22, 28, 0.08);
+  --brand: #001e8b;
+  --accent: #1d3bc4;
+  --accent-wash: rgba(29, 59, 196, 0.08);
+  --success-wash: rgba(17, 121, 90, 0.09);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-inset: var(--inset);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-wash: var(--accent-wash);
+  --color-success-wash: var(--success-wash);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-fraunces);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Display type from the Figma hero: Fraunces SemiBold, WONK on, tight. */
+.serif {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
+}
+
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding: 1.05rem 1.75rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 28px -10px rgba(0, 30, 139, 0.6);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-small {
+  border-radius: 12px;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+/* Soft app-like washes behind the phone screens. */
+.wash-a {
+  background:
+    radial-gradient(60% 55% at 18% 12%, rgba(120, 140, 255, 0.35), transparent 70%),
+    radial-gradient(50% 50% at 90% 85%, rgba(255, 190, 150, 0.35), transparent 70%),
+    #eceaf5;
+}
+.wash-b {
+  background:
+    radial-gradient(60% 55% at 85% 10%, rgba(120, 200, 255, 0.35), transparent 70%),
+    radial-gradient(50% 50% at 10% 90%, rgba(150, 140, 255, 0.3), transparent 70%),
+    #e9eef7;
+}
+.wash-c {
+  background:
+    radial-gradient(60% 55% at 15% 85%, rgba(255, 200, 160, 0.4), transparent 70%),
+    radial-gradient(50% 50% at 85% 15%, rgba(140, 150, 255, 0.3), transparent 70%),
+    #f1ece6;
+}
+
+.nowrap-mask {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
