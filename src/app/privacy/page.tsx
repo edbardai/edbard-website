@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CONTACT_EMAIL, Wrap } from "@/components/site/chrome";
 import { BREAK, PageHero, SectionHead } from "@/components/site/ui";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Edbard",
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy",
   description:
     "How Edbard collects, processes, stores and protects your account details, study materials, voice sessions and learning progress across the platform and AI agents.",
-};
+  path: "/privacy",
+});
 
 const UPDATED = "November 21, 2026";
 

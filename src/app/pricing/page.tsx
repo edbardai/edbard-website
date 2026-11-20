@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { Check, Coins, Minus, Ticket, Wrench } from "lucide-react";
 import { Wrap } from "@/components/site/chrome";
@@ -14,10 +15,11 @@ import {
   type PublicPlan,
 } from "@/lib/billing-api";
 
-export const metadata: Metadata = {
-  title: "Pricing | Edbard",
+export const metadata: Metadata = pageMeta({
+  title: "Pricing",
   description: "Start any course free. Upgrade to open every lesson, or to build courses from your own material with credits.",
-};
+  path: "/pricing",
+});
 
 type Cell = boolean | string;
 type Row = { t: string; cells: Cell[] };

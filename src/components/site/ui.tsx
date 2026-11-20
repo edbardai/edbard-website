@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { APP_URL, Wrap, pillDark, pillLight, pillWhite } from "@/components/site/chrome";
 import { formatPrice, planPoints, type PublicPlan } from "@/lib/billing-api";
+import { JsonLd, faqPage } from "@/lib/seo";
 
 /* Building blocks shared by the site's pages. */
 
@@ -128,6 +129,8 @@ export function PlanCards({ plans, className = "" }: { plans: PublicPlan[]; clas
 export function FaqList({ items, openFirst = true }: { items: readonly { q: string; a: string }[]; openFirst?: boolean }) {
   return (
     <div className="border-t border-line">
+      {/* Structured data built from the same items that are rendered, so it always matches the visible text. */}
+      <JsonLd data={faqPage(items)} />
       {items.map((f, i) => (
         <details key={f.q} open={openFirst && i === 0} className="group border-b border-line">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[18px] font-semibold sm:py-6 [&::-webkit-details-marker]:hidden">

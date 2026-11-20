@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Wrap } from "@/components/site/chrome";
 import { BREAK, HEAD_GAP, PageHero, SectionHead, TextLink } from "@/components/site/ui";
 
-export const metadata: Metadata = {
-  title: "About | Edbard",
+export const metadata: Metadata = pageMeta({
+  title: "About",
   description: "Edbard is building a personal AI tutor for everyone: one that teaches any subject out loud at the board, at your pace.",
-};
+  path: "/about",
+});
 
 const BELIEFS = [
   {

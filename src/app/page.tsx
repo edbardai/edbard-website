@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import {
@@ -26,8 +27,17 @@ import { IpadPlayer, LessonPlayer, Phone, QuickCheck } from "@/components/site/v
 import { CourseCard } from "@/components/site/course-card";
 import { getFeaturedCourses } from "@/lib/courses-api";
 import { getPrices } from "@/lib/billing-api";
+import { pageMeta } from "@/lib/seo";
 
-const HERO_FACTS = ["Any subject", "Learn, exam and revision modes", "Web, iPhone and iPad", "Free to start"];
+export const metadata: Metadata = pageMeta({
+  title: "Edbard: personalized AI learning platform with your own AI tutor",
+  description:
+    "Edbard is an online learning platform where AI teaches you. Pick a course or add your own notes, and your AI tutor explains every lesson out loud on a live whiteboard, on web, iPhone and iPad.",
+  path: "/",
+  absoluteTitle: true,
+});
+
+const HERO_FACTS =["Any subject", "Learn, exam and revision modes", "Web, iPhone and iPad", "Free to start"];
 
 function Hero() {
   return (
@@ -115,7 +125,14 @@ function Goals() {
           ))}
         </ul>
         <p className="mt-6 text-[15px] text-soft">
-          Not listed? Upload your syllabus, notes or a past paper and Edbard builds the course for you.
+          Not listed? Upload your syllabus, notes or a past paper and Edbard builds the course for you.{" "}
+          <Link href="/learn-from-your-notes" className="font-medium text-accent hover:text-brand">
+            Learn from your own notes
+          </Link>
+          {" · "}
+          <Link href="/exam-preparation" className="font-medium text-accent hover:text-brand">
+            Exam preparation
+          </Link>
         </p>
       </Wrap>
     </section>
@@ -238,6 +255,9 @@ function Lesson() {
           title="Every lesson feels like a one-to-one class"
           body="Your AI tutor talks you through each idea while the whiteboard draws it, word for word, then stops to check you have it."
         />
+        <div className="mt-6">
+          <TextLink href="/ai-tutor">What is an AI tutor?</TextLink>
+        </div>
         <div className={`${HEAD_GAP} grid gap-5 rounded-[28px] bg-panel p-4 sm:p-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start lg:p-10`}>
           <LessonPlayer />
           <div className="mx-auto w-full max-w-[520px]">

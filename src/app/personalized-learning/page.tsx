@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import {
   AudioLines,
   BookOpen,
@@ -22,11 +23,12 @@ import { LearnerProfileCard, SetupCard } from "@/components/site/learn-visuals";
 import { QuickCheck } from "@/components/site/visuals";
 import { BREAK, FaqSection, HEAD_GAP, PageHero, SectionHead } from "@/components/site/ui";
 
-export const metadata: Metadata = {
-  title: "Personalized learning | Edbard",
+export const metadata: Metadata = pageMeta({
+  title: "Personalized learning",
   description:
     "How Edbard personalizes learning: a five-step adaptive signup questionnaire builds your learner profile, shapes your course suggestions, plans, analogies, scaffolding, and live voice doubts, and adapts as you steer each lesson.",
-};
+  path: "/personalized-learning",
+});
 
 /* ---- 1. The 5-step adaptive signup questionnaire ---- */
 

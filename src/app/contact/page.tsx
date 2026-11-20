@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Building2, LifeBuoy, Mail, Newspaper, type LucideIcon } from "lucide-react";
 import { CONTACT_EMAIL, Wrap } from "@/components/site/chrome";
 import { BREAK, HEAD_GAP, PageHero, SectionHead } from "@/components/site/ui";
 
-export const metadata: Metadata = {
-  title: "Contact | Edbard",
+export const metadata: Metadata = pageMeta({
+  title: "Contact",
   description: "Questions about Edbard, your account or using it at your school? Get in touch with the Edbard team.",
-};
+  path: "/contact",
+});
 
 const mail = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 

@@ -82,6 +82,9 @@ export function Footer() {
       links: [
         { href: "/courses", label: "Browse courses" },
         { href: "/how-it-works", label: "How it works" },
+        { href: "/ai-tutor", label: "AI tutor" },
+        { href: "/exam-preparation", label: "Exam preparation" },
+        { href: "/learn-from-your-notes", label: "Learn from your notes" },
         { href: "/personalized-learning", label: "Personalized learning" },
         { href: "/pricing", label: "Pricing" },
       ],

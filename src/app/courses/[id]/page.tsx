@@ -3,13 +3,26 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
-import { coverUrl, formatDuration, getCourse } from "@/lib/courses-api";
+import { coverUrl, displayTitle, formatDuration, getCourse, languageLabel, levelLabel } from "@/lib/courses-api";
+import { JsonLd, SITE_NAME, SITE_URL, absoluteUrl, breadcrumbs, pageMeta, snippet } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/courses/[id]">): Promise<Metadata> {
   const { id } = await params;
   const data = await getCourse(id);
-  if (!data) return { title: "Course | Edbard" };
-  return { title: `${data.course.title} | Edbard`, description: data.about ?? data.course.coverSubtitle ?? undefined };
+  if (!data) notFound();
+  const { course, about } = data;
+  const title = displayTitle(course);
+  const description = snippet(
+    about ??
+      course.coverSubtitle ??
+      `${title}: a ${course.lessonCount}-lesson course taught out loud by your AI tutor on a live whiteboard. Start free on Edbard.`,
+  );
+  return pageMeta({
+    title,
+    description,
+    path: `/courses/${encodeURIComponent(course.id)}`,
+    image: course.hasCover ? { url: coverUrl(course.id), alt: title } : undefined,
+  });
 }
 
 export default function CoursePage({ params }: PageProps<"/courses/[id]">) {
@@ -31,15 +44,41 @@ async function CourseBody({ params }: { params: PageProps<"/courses/[id]">["para
   const data = await getCourse(id);
   if (!data) notFound();
   const { course, about, lessons } = data;
+  const path = `/courses/${encodeURIComponent(course.id)}`;
+  const lang = languageLabel(course.language) ? course.language : "en";
+  const courseLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: displayTitle(course),
+    description: about ?? course.coverSubtitle ?? `A ${course.lessonCount}-lesson course taught out loud by an AI tutor on Edbard.`,
+    url: absoluteUrl(path),
+    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    inLanguage: lang,
+    ...(course.subject ? { about: course.subject } : {}),
+    ...(levelLabel(course.level) ? { educationalLevel: levelLabel(course.level) } : {}),
+    ...(course.hasCover ? { image: coverUrl(course.id) } : {}),
+    ...(course.totalMs > 0 ? { timeRequired: `PT${Math.max(1, Math.round(course.totalMs / 60_000))}M` } : {}),
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `${course.lessonCount} lessons` },
+  };
   return (
     <article className="mt-8 max-w-[820px]">
-      <h1 className="text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[48px]">{course.title}</h1>
+      <JsonLd
+        data={[
+          courseLd,
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Courses", path: "/courses" },
+            { name: displayTitle(course), path },
+          ]),
+        ]}
+      />
+      <h1 className="text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[48px]">{displayTitle(course)}</h1>
       <p className="mt-3 text-[15px] text-soft">
         {[course.subject, `${course.lessonCount} lessons`, formatDuration(course.totalMs)].filter(Boolean).join(" · ")}
       </p>
       {course.hasCover ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={coverUrl(course.id)} alt="" className="mt-8 w-full rounded-2xl" />
+        <img src={coverUrl(course.id)} alt={`Cover of ${displayTitle(course)}`} className="mt-8 w-full rounded-2xl" />
       ) : null}
       {about ? <p className="mt-8 text-[17px] leading-[1.65] text-soft">{about}</p> : null}
       <h2 className="mt-12 text-[24px] font-semibold tracking-[-0.025em]">Lessons</h2>

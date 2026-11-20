@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import {
   AudioLines,
   Bell,
@@ -18,11 +19,12 @@ import { Wrap } from "@/components/site/chrome";
 import { LessonPlayer, Phone } from "@/components/site/visuals";
 import { BREAK, FaqSection, HEAD_GAP, PageHero, SectionHead } from "@/components/site/ui";
 
-export const metadata: Metadata = {
-  title: "How it works | Edbard",
+export const metadata: Metadata = pageMeta({
+  title: "How it works",
   description:
     "Tell Edbard what you want to learn. The AI builds a course from your material, teaches every lesson out loud on a live whiteboard and checks what stuck.",
-};
+  path: "/how-it-works",
+});
 
 type Step = { t: string; p: string; points: { icon: LucideIcon; t: string }[]; visual: React.ReactNode };
 

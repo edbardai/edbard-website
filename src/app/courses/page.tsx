@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowLeft, ArrowRight, AudioLines, BookOpen, CircleCheck, ListOrdered, MessageCircle, Search, type LucideIcon } from "lucide-react";
@@ -7,10 +8,12 @@ import { CourseCard, CourseCover, CourseFacts, SampleCourseCard } from "@/compon
 import { BREAK, HEAD_GAP, SectionHead, TextLink } from "@/components/site/ui";
 import { courseKind, displayTitle, getCourses, getFeaturedCourses, type Facet, type PublicCourse } from "@/lib/courses-api";
 
-export const metadata: Metadata = {
-  title: "Courses | Edbard",
+/* Static on purpose: filtered and paginated views (?q, ?subject, ?level, ?page) all canonicalize to /courses. */
+export const metadata: Metadata = pageMeta({
+  title: "Courses",
   description: "Explore courses on Edbard, each taught out loud by your AI tutor on a live whiteboard. Start any course free.",
-};
+  path: "/courses",
+});
 
 const PER_PAGE = 24;
 const KEYS = ["q", "subject", "level", "page"] as const;
