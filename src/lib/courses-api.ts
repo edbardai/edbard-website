@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 
 /** Public Edbard API (no sign-in). Used on the server for SSR and by the browser for cover images. */
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://api.edbard.in").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://edbard-server-lpfouhmolq-uc.a.run.app").replace(/\/$/, "");
 
 export type Facet = { id: string; label: string; count: number };
 export type PublicCourse = {
