@@ -7,6 +7,8 @@ import { NavLink } from "@/components/site/nav-link";
 
 /* Where sign-up and log-in live: the web app. Every "Start learning" button points here. */
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://platform.edbard.in";
+/* Where educators build channels, visual course plans, and interactive lectures. */
+export const CREATOR_STUDIO_URL = (process.env.NEXT_PUBLIC_CREATOR_STUDIO_URL ?? "https://creators.edbard.com").replace(/\/$/, "");
 /* Log in only shows once there is a real app to log in to. */
 export const HAS_APP = Boolean(process.env.NEXT_PUBLIC_APP_URL);
 
@@ -15,6 +17,7 @@ export const CONTACT_EMAIL = "admin@edbard.in";
 
 const NAV = [
   { href: "/courses", label: "Courses" },
+  { href: "/creators", label: "Creators" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/personalized-learning", label: "Personalized learning" },
   { href: "/pricing", label: "Pricing" },
@@ -45,6 +48,14 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <a
+            href={CREATOR_STUDIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-full px-3 py-2 text-[14px] font-medium text-accent transition-colors hover:bg-accent-wash sm:inline-flex"
+          >
+            Creator Studio
+          </a>
           {HAS_APP ? (
             <a href={APP_URL} className="hidden px-3 text-[15px] font-medium text-soft hover:text-ink sm:block">
               Log in
@@ -62,6 +73,14 @@ export function Header() {
               {NAV.map((l) => (
                 <NavLink key={l.href} href={l.href} label={l.label} className="block rounded-lg px-3 py-2.5 text-[15px] hover:bg-panel" />
               ))}
+              <a
+                href={CREATOR_STUDIO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-accent hover:bg-accent-wash"
+              >
+                Creator Studio
+              </a>
               {HAS_APP ? (
                 <a href={APP_URL} className="block rounded-lg px-3 py-2.5 text-[15px] hover:bg-panel sm:hidden">
                   Log in
@@ -81,6 +100,7 @@ export function Footer() {
       h: "Learn",
       links: [
         { href: "/courses", label: "Browse courses" },
+        { href: "/creators", label: "Explore creators" },
         { href: "/how-it-works", label: "How it works" },
         { href: "/ai-tutor", label: "AI tutor" },
         { href: "/exam-preparation", label: "Exam preparation" },
@@ -92,6 +112,7 @@ export function Footer() {
     {
       h: "Company",
       links: [
+        { href: CREATOR_STUDIO_URL, label: "Creator Studio" },
         { href: "/about", label: "About" },
         { href: "/contact", label: "Contact" },
         { href: "/privacy", label: "Privacy" },

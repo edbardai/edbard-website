@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Play } from "lucide-react";
+import { APP_URL, pillDark } from "@/components/site/chrome";
+import { CourseSocialSection } from "@/components/creators/CourseSocialSection";
 import { coverUrl, displayTitle, formatDuration, getCourse, languageLabel, levelLabel } from "@/lib/courses-api";
 import { JsonLd, SITE_NAME, SITE_URL, absoluteUrl, breadcrumbs, pageMeta, snippet } from "@/lib/seo";
 
@@ -72,15 +74,28 @@ async function CourseBody({ params }: { params: PageProps<"/courses/[id]">["para
           ]),
         ]}
       />
-      <h1 className="text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[48px]">{displayTitle(course)}</h1>
-      <p className="mt-3 text-[15px] text-soft">
-        {[course.subject, `${course.lessonCount} lessons`, formatDuration(course.totalMs)].filter(Boolean).join(" · ")}
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[48px]">{displayTitle(course)}</h1>
+          <p className="mt-3 text-[15px] text-soft">
+            {[course.subject, levelLabel(course.level), `${course.lessonCount} lessons`, formatDuration(course.totalMs)]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        </div>
+        <a href={APP_URL} className={`${pillDark} h-11 shrink-0 px-6 text-[15px]`}>
+          <Play className="size-4 fill-current" aria-hidden />
+          Start course free
+        </a>
+      </div>
+
       {course.hasCover ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={coverUrl(course.id)} alt={`Cover of ${displayTitle(course)}`} className="mt-8 w-full rounded-2xl" />
       ) : null}
+
       {about ? <p className="mt-8 text-[17px] leading-[1.65] text-soft">{about}</p> : null}
+
       <h2 className="mt-12 text-[24px] font-semibold tracking-[-0.025em]">Lessons</h2>
       <ol className="mt-4 divide-y divide-[#eceef2]">
         {lessons.map((l) => (
@@ -92,6 +107,19 @@ async function CourseBody({ params }: { params: PageProps<"/courses/[id]">["para
           </li>
         ))}
       </ol>
+
+      <CourseSocialSection
+        courseId={course.id}
+        courseTitle={displayTitle(course)}
+        channelId={course.channelId}
+        channelHandle={course.channelHandle}
+        channelName={course.channelName ?? course.creatorName}
+        channelAvatarUrl={course.channelAvatarUrl}
+        channelVerified={course.channelVerified}
+        subscriberCount={course.subscriberCount}
+        likeCount={course.likeCount}
+        commentsEnabled={course.commentsEnabled}
+      />
     </article>
   );
 }

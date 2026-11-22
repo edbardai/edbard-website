@@ -16,6 +16,17 @@ export type PublicCourse = {
   coverSubtitle: string | null;
   hasCover: boolean;
   createdAt: string;
+  creatorName?: string | null;
+  channelId?: string | null;
+  channelHandle?: string | null;
+  channelName?: string | null;
+  channelAvatarUrl?: string | null;
+  channelVerified?: boolean | null;
+  subscriberCount?: number | null;
+  likeCount?: number | null;
+  commentCount?: number | null;
+  viewCount?: number | null;
+  commentsEnabled?: boolean | null;
 };
 export type PublicLesson = { index: number; title: string; summary: string | null; kind: string; minutes: number };
 export type PublicCourseDetail = { course: PublicCourse; about: string | null; lessons: PublicLesson[] };
