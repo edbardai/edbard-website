@@ -1,6 +1,6 @@
 
 /** Public Edbard API (no sign-in). Used on the server for SSR and by the browser for cover images. */
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://edbard-server-lpfouhmolq-uc.a.run.app").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://edbard-server-281006103507.us-central1.run.app").replace(/\/$/, "");
 
 export type Facet = { id: string; label: string; count: number };
 export type PublicCourse = {

@@ -1,7 +1,7 @@
 import type { BoardLesson } from "@/lib/board-types";
 
 /** Public Edbard API base URL (client- and server-safe, no next/cache import). */
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://edbard-server-lpfouhmolq-uc.a.run.app").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://edbard-server-281006103507.us-central1.run.app").replace(/\/$/, "");
 
 const LEVELS: Record<string, string> = {
   school: "School",

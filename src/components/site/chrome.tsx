@@ -8,7 +8,7 @@ import { NavLink } from "@/components/site/nav-link";
 /* Where sign-up and log-in live: the web app. Every "Start learning" button points here. */
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://platform.edbard.in";
 /* Where educators build channels, visual course plans, and interactive lectures. */
-export const CREATOR_STUDIO_URL = (process.env.NEXT_PUBLIC_CREATOR_STUDIO_URL ?? "https://creator.edbard.in").replace(/\/$/, "");
+export const CREATOR_STUDIO_URL = (process.env.NEXT_PUBLIC_CREATOR_STUDIO_URL ?? "https://creators.edbard.in").replace(/\/$/, "");
 /* Log in only shows once there is a real app to log in to. */
 export const HAS_APP = Boolean(process.env.NEXT_PUBLIC_APP_URL);
 
