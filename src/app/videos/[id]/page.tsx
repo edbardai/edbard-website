@@ -5,7 +5,7 @@ import { ArrowLeft, PlaySquare } from "lucide-react";
 import { Wrap, pillDark, pillLight } from "@/components/site/chrome";
 import { VideoWatchClient } from "@/components/creators/VideoWatchClient";
 import { resolveMediaUrl } from "@/lib/creators-api";
-import { getPublicVideo } from "@/lib/creators-server";
+import { getPublicVideo, getPublicVideos } from "@/lib/creators-server";
 import { JsonLd, SITE_NAME, SITE_URL, absoluteUrl, breadcrumbs, pageMeta, snippet } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -39,32 +39,32 @@ export async function generateMetadata({
   });
 }
 
-export default function VideoWatchPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export async function generateStaticParams() {
+  const ids: { id: string }[] = [];
+  for (let offset = 0; offset < 5000; offset += 50) {
+    const data = await getPublicVideos({ limit: 50, offset });
+    if (!data || data.videos.length === 0) break;
+    ids.push(...data.videos.map((v) => ({ id: v.id })));
+    if (ids.length >= data.total) break;
+  }
+  /* A static export needs at least one path; the live API can be empty or down at build time. */
+  return ids.length ? ids : [{ id: "_" }];
+}
+
+export default function VideoWatchPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <main>
       <Wrap>
         <Suspense fallback={<WatchSkeleton />}>
-          <WatchBody params={params} searchParams={searchParams} />
+          <WatchBody params={params} />
         </Suspense>
       </Wrap>
     </main>
   );
 }
 
-async function WatchBody({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const [{ id }, query] = await Promise.all([params, searchParams]);
+async function WatchBody({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const video = await getPublicVideo(id);
 
   if (!video) {
@@ -97,8 +97,6 @@ async function WatchBody({
     );
   }
 
-  const rawT = typeof query.t === "string" ? Number.parseInt(query.t, 10) : 0;
-  const startSeconds = Number.isFinite(rawT) && rawT > 0 ? rawT : 0;
   const path = `/videos/${encodeURIComponent(video.id)}`;
   const thumb = resolveMediaUrl(video.thumbnailUrl);
 
@@ -128,7 +126,7 @@ async function WatchBody({
           ]),
         ]}
       />
-      <VideoWatchClient video={video} initialStartSeconds={startSeconds} />
+      <VideoWatchClient video={video} />
     </>
   );
 }

@@ -39,32 +39,20 @@ function hrefWith(p: Params, patch: Params): string {
   return s ? `/creators?${s}` : "/creators";
 }
 
-export default function CreatorsDirectoryPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default function CreatorsDirectoryPage() {
   return (
     <main className="pb-24 sm:pb-32">
       <Suspense fallback={<Hero p={{}} subjects={DEFAULT_SUBJECTS} />}>
-        <DirectoryBody searchParams={searchParams} />
+        <DirectoryBody />
       </Suspense>
       <CreatorStudioBanner />
     </main>
   );
 }
 
-async function DirectoryBody({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const raw = await searchParams;
+async function DirectoryBody() {
+  /* Static export: no per-request query params, so this is always the unfiltered first page. */
   const p: Params = {};
-  for (const k of KEYS) {
-    const v = raw[k];
-    if (typeof v === "string" && v.trim()) p[k] = v.trim().slice(0, 120);
-  }
   const page = Math.max(1, Number.parseInt(p.page ?? "1", 10) || 1);
   const filtering = Boolean(p.q || p.subject) || page > 1;
 

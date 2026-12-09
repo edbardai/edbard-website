@@ -32,6 +32,8 @@ async function allCourses(): Promise<PublicCourse[]> {
   return out;
 }
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const courses = await allCourses();
   return [

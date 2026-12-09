@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import {
   API_URL,
   cleanHandle,
@@ -14,8 +13,6 @@ export async function getPublicChannels(params: {
   limit?: number;
   offset?: number;
 } = {}): Promise<PublicChannelList | null> {
-  "use cache";
-  cacheLife("minutes");
   const qs = new URLSearchParams();
   if (params.q) qs.set("q", params.q);
   if (params.subject) qs.set("subject", params.subject);
@@ -30,8 +27,6 @@ export async function getPublicChannels(params: {
 }
 
 export async function getPublicChannelByHandle(rawHandle: string): Promise<PublicChannel | null> {
-  "use cache";
-  cacheLife("minutes");
   const handle = cleanHandle(rawHandle);
   if (!handle) return null;
   try {
@@ -49,8 +44,6 @@ export async function getPublicVideos(params: {
   limit?: number;
   offset?: number;
 } = {}): Promise<PublicVideoList | null> {
-  "use cache";
-  cacheLife("minutes");
   const qs = new URLSearchParams();
   if (params.q) qs.set("q", params.q);
   if (params.subject) qs.set("subject", params.subject);
@@ -66,8 +59,6 @@ export async function getPublicVideos(params: {
 }
 
 export async function getPublicVideo(id: string): Promise<PublicVideoSummary | null> {
-  "use cache";
-  cacheLife("minutes");
   try {
     const res = await fetch(`${API_URL}/public/videos/${encodeURIComponent(id)}`);
     return res.ok ? ((await res.json()) as PublicVideoSummary) : null;

@@ -20,25 +20,27 @@ import {
   type PublicVideoSummary,
 } from "@/lib/creators-api";
 
-export function VideoWatchClient({
-  video,
-  initialStartSeconds = 0,
-}: {
-  video: PublicVideoSummary;
-  initialStartSeconds?: number;
-}) {
+export function VideoWatchClient({ video }: { video: PublicVideoSummary }) {
   const [boardResult, setBoardResult] = useState<{
     videoId: string;
     lesson: BoardLesson | null;
     status: "ready" | "error";
   } | null>(null);
   const [channel, setChannel] = useState<PublicChannel | null>(null);
-  const [currentTimeMs, setCurrentTimeMs] = useState(initialStartSeconds > 0 ? initialStartSeconds * 1000 : 0);
+  const [currentTimeMs, setCurrentTimeMs] = useState(0);
   const [currentSceneId, setCurrentSceneId] = useState<string | null>(null);
-  const [seekRequest, setSeekRequest] = useState<{ ms: number; nonce: number } | null>(
-    initialStartSeconds > 0 ? { ms: initialStartSeconds * 1000, nonce: 1 } : null,
-  );
+  const [seekRequest, setSeekRequest] = useState<{ ms: number; nonce: number } | null>(null);
   const [descExpanded, setDescExpanded] = useState(false);
+
+  // Static export has no request query: read a shared ?t=<seconds> deep link in the browser.
+  useEffect(() => {
+    const t = Number.parseInt(new URLSearchParams(window.location.search).get("t") ?? "", 10);
+    if (Number.isFinite(t) && t > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
+      setCurrentTimeMs(t * 1000);
+      setSeekRequest({ ms: t * 1000, nonce: 1 });
+    }
+  }, []);
 
   // Fetch fresh signed BoardLesson JSON client-side so signed audio/media URLs are always valid
   useEffect(() => {

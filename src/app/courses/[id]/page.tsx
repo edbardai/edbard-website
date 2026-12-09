@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ArrowLeft, Play } from "lucide-react";
 import { APP_URL, pillDark } from "@/components/site/chrome";
 import { CourseSocialSection } from "@/components/creators/CourseSocialSection";
-import { coverUrl, displayTitle, formatDuration, getCourse, languageLabel, levelLabel } from "@/lib/courses-api";
+import { coverUrl, displayTitle, formatDuration, getCourse, getCourses, languageLabel, levelLabel } from "@/lib/courses-api";
 import { JsonLd, SITE_NAME, SITE_URL, absoluteUrl, breadcrumbs, pageMeta, snippet } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/courses/[id]">): Promise<Metadata> {
@@ -25,6 +25,18 @@ export async function generateMetadata({ params }: PageProps<"/courses/[id]">): 
     path: `/courses/${encodeURIComponent(course.id)}`,
     image: course.hasCover ? { url: coverUrl(course.id), alt: title } : undefined,
   });
+}
+
+export async function generateStaticParams() {
+  const ids: { id: string }[] = [];
+  for (let offset = 0; offset < 5000; offset += 50) {
+    const data = await getCourses({ sort: "newest", offset, limit: 50 });
+    if (!data || data.items.length === 0) break;
+    ids.push(...data.items.map((c) => ({ id: c.id })));
+    if (!data.hasMore) break;
+  }
+  /* A static export needs at least one path; the live API can be empty or down at build time. */
+  return ids.length ? ids : [{ id: "_" }];
 }
 
 export default function CoursePage({ params }: PageProps<"/courses/[id]">) {

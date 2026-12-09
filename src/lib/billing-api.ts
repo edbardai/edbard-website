@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import { API_URL } from "@/lib/courses-api";
 
 /** A plan as the public API returns it (`GET /public/plans`). */
@@ -21,8 +20,6 @@ export type PublicPrices = { plans: PublicPlan[]; packs: PublicPack[] };
 
 /** The active plans and top-up packs, in display order. Null when the API is unreachable, so pages can say so instead of failing. */
 export async function getPrices(): Promise<PublicPrices | null> {
-  "use cache";
-  cacheLife("minutes");
   try {
     const res = await fetch(`${API_URL}/public/plans`);
     return res.ok ? ((await res.json()) as PublicPrices) : null;

@@ -9,7 +9,7 @@ import {
   cleanHandle,
   resolveMediaUrl,
 } from "@/lib/creators-api";
-import { getPublicChannelByHandle } from "@/lib/creators-server";
+import { getPublicChannelByHandle, getPublicChannels } from "@/lib/creators-server";
 import { JsonLd, absoluteUrl, breadcrumbs, pageMeta, snippet } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -43,6 +43,18 @@ export async function generateMetadata({
     path: channelHref(channel.handle),
     image: shareImage ? { url: shareImage, alt: channel.displayName } : undefined,
   });
+}
+
+export async function generateStaticParams() {
+  const handles: { handle: string }[] = [];
+  for (let offset = 0; offset < 5000; offset += 50) {
+    const data = await getPublicChannels({ limit: 50, offset });
+    if (!data || data.channels.length === 0) break;
+    handles.push(...data.channels.map((c) => ({ handle: c.handle })));
+    if (handles.length >= data.total) break;
+  }
+  /* A static export needs at least one path; the live API can be empty or down at build time. */
+  return handles.length ? handles : [{ handle: "_" }];
 }
 
 export default function PublicChannelPage({

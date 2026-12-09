@@ -29,11 +29,11 @@ function hrefWith(p: Params, patch: Params) {
   return s ? `/courses?${s}` : "/courses";
 }
 
-export default function CoursesPage({ searchParams }: PageProps<"/courses">) {
+export default function CoursesPage() {
   return (
     <main className="pb-24 sm:pb-32">
       <Suspense fallback={<Hero p={{}} />}>
-        <Showcase searchParams={searchParams} />
+        <Showcase />
       </Suspense>
       <Included />
       <BuildYourOwn />
@@ -41,13 +41,9 @@ export default function CoursesPage({ searchParams }: PageProps<"/courses">) {
   );
 }
 
-async function Showcase({ searchParams }: { searchParams: PageProps<"/courses">["searchParams"] }) {
-  const raw = await searchParams;
+async function Showcase() {
+  /* Static export: no per-request query params, so this is always the unfiltered first page. */
   const p: Params = {};
-  for (const k of KEYS) {
-    const v = raw[k];
-    if (typeof v === "string" && v.trim()) p[k] = v.trim().slice(0, 120);
-  }
   const page = Math.max(1, Number.parseInt(p.page ?? "1", 10) || 1);
   const browsing = Boolean(p.q || p.subject || p.level) || page > 1;
 

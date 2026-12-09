@@ -203,7 +203,7 @@ export function cleanHandle(raw: string): string {
 }
 
 export function channelHref(handle: string): string {
-  return `/@${encodeURIComponent(handle.replace(/^@+/, ""))}`;
+  return `/c/${encodeURIComponent(handle.replace(/^@+/, ""))}/`;
 }
 
 export function formatCount(value: number | null | undefined): string {

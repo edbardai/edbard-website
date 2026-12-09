@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 
 /** Public Edbard API (no sign-in). Used on the server for SSR and by the browser for cover images. */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "https://edbard-server-lpfouhmolq-uc.a.run.app").replace(/\/$/, "");
@@ -79,8 +78,6 @@ export type CourseQuery = {
 
 /** Published courses, searched and filtered. Returns null when the API is unreachable so pages can degrade instead of failing. */
 export async function getCourses(params: CourseQuery = {}): Promise<PublicExplore | null> {
-  "use cache";
-  cacheLife("minutes");
   const qs = new URLSearchParams();
   for (const k of ["q", "subject", "level", "duration", "language", "sort"] as const) {
     const v = params[k];
@@ -98,8 +95,6 @@ export async function getCourses(params: CourseQuery = {}): Promise<PublicExplor
 
 /** One published course, or null when it does not exist or the API is unreachable. */
 export async function getCourse(id: string): Promise<PublicCourseDetail | null> {
-  "use cache";
-  cacheLife("minutes");
   try {
     const res = await fetch(`${API_URL}/public/courses/${encodeURIComponent(id)}`);
     return res.ok ? ((await res.json()) as PublicCourseDetail) : null;
@@ -116,8 +111,6 @@ export async function getCourse(id: string): Promise<PublicCourseDetail | null> 
  * Returns null when the API is unreachable, and fewer than `count` items when the catalog is small.
  */
 export async function getFeaturedCourses(count = 6): Promise<PublicCourse[] | null> {
-  "use cache";
-  cacheLife("minutes");
   const data = await getCourses({ sort: "newest", limit: 50 });
   if (!data) return null;
   const now = Date.now();

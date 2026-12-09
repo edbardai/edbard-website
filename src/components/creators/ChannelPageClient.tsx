@@ -66,7 +66,7 @@ export function ChannelPageClient({ channel }: { channel: PublicChannel }) {
   const socialEntries = Object.entries(channel.socialLinks ?? {}).filter(([, url]) => Boolean(url?.trim()));
 
   async function handleShare() {
-    const shareUrl = `${window.location.origin}/@${channel.handle}`;
+    const shareUrl = `${window.location.origin}/c/${channel.handle}/`;
     try {
       if (navigator.share) {
         await navigator.share({ title: `${channel.displayName} on Edbard`, url: shareUrl });
